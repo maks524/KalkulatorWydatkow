@@ -1,0 +1,15 @@
+C:\Users\maksy\Documents\Programy\szkolda\bin\Debug\net9.0\szkolda.exe
+C:\Users\maksy\Documents\Programy\szkolda\bin\Debug\net9.0\szkolda.deps.json
+C:\Users\maksy\Documents\Programy\szkolda\bin\Debug\net9.0\szkolda.runtimeconfig.json
+C:\Users\maksy\Documents\Programy\szkolda\bin\Debug\net9.0\szkolda.dll
+C:\Users\maksy\Documents\Programy\szkolda\bin\Debug\net9.0\szkolda.pdb
+C:\Users\maksy\Documents\Programy\szkolda\obj\Debug\net9.0\szkolda.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\maksy\Documents\Programy\szkolda\obj\Debug\net9.0\szkolda.AssemblyInfoInputs.cache
+C:\Users\maksy\Documents\Programy\szkolda\obj\Debug\net9.0\szkolda.AssemblyInfo.cs
+C:\Users\maksy\Documents\Programy\szkolda\obj\Debug\net9.0\szkolda.csproj.CoreCompileInputs.cache
+C:\Users\maksy\Documents\Programy\szkolda\obj\Debug\net9.0\szkolda.sourcelink.json
+C:\Users\maksy\Documents\Programy\szkolda\obj\Debug\net9.0\szkolda.dll
+C:\Users\maksy\Documents\Programy\szkolda\obj\Debug\net9.0\refint\szkolda.dll
+C:\Users\maksy\Documents\Programy\szkolda\obj\Debug\net9.0\szkolda.pdb
+C:\Users\maksy\Documents\Programy\szkolda\obj\Debug\net9.0\szkolda.genruntimeconfig.cache
+C:\Users\maksy\Documents\Programy\szkolda\obj\Debug\net9.0\ref\szkolda.dll
