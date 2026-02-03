@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("szkolda")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a83de7f8aec9352e98570c482a9c8f5020808185")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3049ad077ce5bb357748cd8bb9fe43e42976678d")]
 [assembly: System.Reflection.AssemblyProductAttribute("szkolda")]
 [assembly: System.Reflection.AssemblyTitleAttribute("szkolda")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
