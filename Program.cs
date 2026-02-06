@@ -1,121 +1,77 @@
-﻿using System.Globalization;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 
-namespace KalkulatorWydatkow
+class Program
 {
-    // Klasa reprezentująca pojedynczy wydatek
-    class Wydatek
+    static void Main()
     {
-        public string Nazwa { get; set; }
-        public decimal Kwota { get; set; }
+        // dwie listy na dane, po wylaczeniu programu wszystko znika
+        List<string> nazwa_co = new List<string>();
+        List<double> ile_kasy = new List<double>();
 
-        public Wydatek(string nazwa, decimal kwota)
+        while (true)
         {
-            Nazwa = nazwa;
-            Kwota = kwota;
-        }
-    }
+            Console.WriteLine("\n--- CO TAM WYDALEŚ? ---");
+            Console.WriteLine("1. Dodaj cos");
+            Console.WriteLine("2. Pokaz wszystko");
+            Console.WriteLine("3. Ile to razem?");
+            Console.WriteLine("4. Najwiekszy wydatek");
+            Console.WriteLine("5. Wyjdz stąd");
+            Console.Write("Numer opcji: ");
+            
+            string opcja = Console.ReadLine();
 
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            List<Wydatek> listaWydatkow = new List<Wydatek>();
-            bool dzialaj = true;
-
-            while (dzialaj)
+            if (opcja == "1")
             {
-                Console.WriteLine("\n--- MENU ---");
-                Console.WriteLine("1. Dodaj wydatek");
-                Console.WriteLine("2. Wyświetl listę wydatków");
-                Console.WriteLine("3. Oblicz łączną kwotę wydatków");
-                Console.WriteLine("4. Znajdź największy wydatek");
-                Console.WriteLine("5. Wyjdź");
-                Console.Write("Wybierz opcję: ");
+                Console.Write("Na co to poszło? ");
+                string n = Console.ReadLine();
+                Console.Write("Ile kosztowało? ");
+                // proste wczytywanie bez zabezpieczen
+                double k = double.Parse(Console.ReadLine());
 
-                string wybor = Console.ReadLine();
-
-                switch (wybor)
+                nazwa_co.Add(n);
+                ile_kasy.Add(k);
+                Console.WriteLine("Dopisane do listy.");
+            }
+            else if (opcja == "2")
+            {
+                Console.WriteLine("Twoja lista:");
+                for (int i = 0; i < nazwa_co.Count; i++)
                 {
-                    case "1":
-                        DodajWydatek(listaWydatkow);
-                        break;
-                    case "2":
-                        WyswietlWydatki(listaWydatkow);
-                        break;
-                    case "3":
-                        ObliczSume(listaWydatkow);
-                        break;
-                    case "4":
-                        ZnajdzNajwiekszy(listaWydatkow);
-                        break;
-                    case "5":
-                        dzialaj = false;
-                        Console.WriteLine("Zamykanie programu...");
-                        break;
-                    default:
-                        Console.WriteLine("Nieprawidłowa opcja. Spróbuj ponownie.");
-                        break;
+                    Console.WriteLine(nazwa_co[i] + " - " + ile_kasy[i] + " zl");
                 }
             }
-        }
-
-        static void DodajWydatek(List<Wydatek> lista)
-        {
-            Console.Write("Podaj nazwę wydatku: ");
-            string nazwa = Console.ReadLine();
-
-            Console.Write("Podaj kwotę wydatku: ");
-            if (decimal.TryParse(Console.ReadLine(), out decimal kwota) && kwota >= 0)
+            else if (opcja == "3")
             {
-                lista.Add(new Wydatek(nazwa, kwota));
-                Console.WriteLine("Dodano pomyślnie.");
+                double suma = 0;
+                foreach (double kasa in ile_kasy)
+                {
+                    suma += kasa;
+                }
+                Console.WriteLine("W sumie wydales: " + suma + " zl");
             }
-            else
+            else if (opcja == "4")
             {
-                Console.WriteLine("Błąd: Nieprawidłowa kwota.");
+                if (ile_kasy.Count > 0)
+                {
+                    double max = 0;
+                    int index = 0;
+                    for (int i = 0; i < ile_kasy.Count; i++)
+                    {
+                        if (ile_kasy[i] > max)
+                        {
+                            max = ile_kasy[i];
+                            index = i;
+                        }
+                    }
+                    Console.WriteLine("Najdroższe było: " + nazwa_co[index] + " za " + max + " zl");
+                }
+                else { Console.WriteLine("Lista jest pusta!"); }
             }
-        }
-
-        static void WyswietlWydatki(List<Wydatek> lista)
-        {
-            if (lista.Count == 0)
+            else if (opcja == "5")
             {
-                Console.WriteLine("Lista wydatków jest pusta.");
-                return;
+                break; // konczy petle i wychodzi
             }
-
-            Console.WriteLine("\nLista wydatków:");
-            for (int i = 0; i < lista.Count; i++)
-            {
-                Console.WriteLine($"{i + 1}. {lista[i].Nazwa} - {lista[i].Kwota:C}");
-            }
-        }
-
-        static void ObliczSume(List<Wydatek> lista)
-        {
-            if (lista.Count == 0)
-            {
-                Console.WriteLine("Brak wydatków do zsumowania.");
-                return;
-            }
-
-            decimal suma = lista.Sum(w => w.Kwota);
-            Console.WriteLine($"Łączna kwota wydatków: {suma:C}");
-        }
-
-        static void ZnajdzNajwiekszy(List<Wydatek> lista)
-        {
-            if (lista.Count == 0)
-            {
-                Console.WriteLine("Lista jest pusta.");
-                return;
-            }
-
-            var najwiekszy = lista.OrderByDescending(w => w.Kwota).First();
-            Console.WriteLine($"Największy wydatek: {najwiekszy.Nazwa} - {najwiekszy.Kwota:C}");
         }
     }
 }
